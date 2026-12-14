@@ -17,6 +17,9 @@ class Category(models.Model):
         verbose_name = "Category"
         verbose_name_plural = "Categories"
 
+    def __str__(self):
+        return self.title
+
 
 
 
@@ -40,10 +43,20 @@ class Product(models.Model):
 
 
 class File(models.Model):
-    product = models.ForeignKey('Product',verbose_name='product',on_delete=models.CASCADE)
+    FILE_VIDEO = 1
+    FILE_AUDIO = 2
+    FILE_PDF = 3
+    FILE_TYPES = (
+        (FILE_VIDEO , 'video'),
+        (FILE_AUDIO, 'audio'),
+        (FILE_PDF, 'pdf')
+    )
+
+    product = models.ForeignKey('Product',verbose_name='product',on_delete=models.CASCADE,related_name='files')
     title = models.CharField('title',max_length=50)
     file = models.FileField('file',upload_to='files/%Y/%m/%d/')
     is_enable = models.BooleanField('is enable',default=True)
+    file_type = models.PositiveSmallIntegerField('file-type',choices=FILE_TYPES,default=FILE_VIDEO)
     created_time = models.DateTimeField('created time',auto_now_add=True)
     updated_time = models.DateTimeField('updated time',auto_now=True)
 
